@@ -63,7 +63,7 @@ form tells the visitor to call. Leads are never silently dropped. In `npm run de
 - `src/content/en.ts`, `es.ts`: all copy (typed; Spanish must match the English shape).
 - `src/config/business.ts`: NAP, Google place ID, hours, links.
 - `src/lib/i18n.ts`: locales and localized slugs (`/es/clases`, `/es/servicios`, `/es/nosotros`, `/es/reservar`, `/es/privacidad`, served via rewrites in `next.config.ts`).
-- `src/proxy.ts`: `/` → `/en` or `/es` by cookie then Accept-Language.
+- `src/proxy.ts`: English first. `/` → `/en`, unless the visitor chose Spanish with the toggle (cookie).
 - `public/brand/logo-on-dark.svg`, `logo-on-light.svg`: vector logo extracted from the client PDF (transparent, cropped).
 
 ## Motion
