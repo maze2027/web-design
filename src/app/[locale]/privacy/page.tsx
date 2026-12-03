@@ -15,9 +15,9 @@ export default async function Privacy({ params }: P) {
   const t = getDict(locale).privacy;
   return (
     <>
-      <PageHero eyebrow={t.updated} title={t.title} />
-      <section className="on-light section-y bg-mist">
-        <div className="container-x max-w-3xl space-y-6 text-lead text-ink-soft">
+      <PageHero eyebrow={t.updated} title={t.title} img={null} />
+      <section className="section-y">
+        <div className="container-x max-w-3xl space-y-6 text-lead text-muted">
           <Confirm label="legal review" />
           {t.body.map((p, i) => <p key={i}>{p}</p>)}
         </div>

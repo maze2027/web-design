@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
-import { LessonsGrid } from "@/components/sections/LessonsGrid";
-import { Journey } from "@/components/sections/Journey";
+import { CourseCard } from "@/components/sections/CourseCard";
+import { Stops } from "@/components/sections/Stops";
+import { Reveal } from "@/components/motion/Reveal";
 import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
 import { Promos } from "@/components/sections/Promos";
@@ -25,22 +26,26 @@ export default async function Lessons({ params }: P) {
   const book = href(locale, "book");
   return (
     <>
-      <PageHero eyebrow={d.lessonsIntro.eyebrow} title={d.lessonsIntro.title} accent={d.lessonsIntro.titleAccent} sub={d.lessonsIntro.sub}>
+      <PageHero eyebrow={d.lessonsIntro.eyebrow} title={d.lessonsIntro.title} accent={d.lessonsIntro.titleAccent} sub={d.lessonsIntro.sub} img="adult">
         <div className="flex flex-wrap gap-3">
           <Button href={book} size="lg">{d.common.book}</Button>
           <Button href={business.phone.href} variant="ghost-dark" icon="phone" size="lg">{business.phone.display}</Button>
         </div>
       </PageHero>
-      <section className="on-light section-y bg-mist">
-        <div className="container-x">
-          <LessonsGrid items={d.lessons} />
-        </div>
+      <section className="pt-3">
+        <ul className="container-x grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {d.lessons.map((l, i) => (
+            <Reveal as="li" key={l.id} delay={(i % 4) * 0.06}>
+              <CourseCard l={l} bookHref={book} bookLabel={d.courses.book} />
+            </Reveal>
+          ))}
+        </ul>
       </section>
-      <Journey eyebrow={d.journey.eyebrow} title={d.journey.title} accent={d.journey.titleAccent} sub={d.journey.sub} steps={d.journey.steps} />
+      <Stops t={d.stops} />
       <Promos t={d.promos} bookHref={book} />
       <Pricing t={d.pricing} bookHref={book} bookLabel={d.common.book} />
-      <Faq t={d.faq} />
-      <FinalCta t={d.finalCta} bookHref={book} bookLabel={d.common.book} callLabel={d.common.callUs} whatsappText={d.common.whatsappText} />
+      <Faq t={d.faq} callLabel={d.common.callUs} />
+      <FinalCta t={d.finalCta} bookHref={book} bookLabel={d.common.book} whatsappText={d.common.whatsappText} hoursLine={d.footer.hoursLine} lessonsLine={d.footer.lessonsLine} />
       <JsonLd data={faqSchema(d)} />
     </>
   );

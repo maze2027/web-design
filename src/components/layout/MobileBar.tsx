@@ -22,14 +22,14 @@ export function MobileBar({ locale, t }: { locale: Locale; t: { call: string; wh
           className="fixed inset-x-3 bottom-3 z-40 sm:hidden"
           style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         >
-          <div className="glass grid grid-cols-[1fr_1fr_1.4fr] gap-1.5 rounded-full border border-white/10 p-1.5 shadow-[0_20px_40px_-12px_rgba(0,0,0,.6)]">
-            <a href={business.phone.href} className="flex h-12 items-center justify-center gap-1.5 rounded-full text-sm font-semibold text-white">
+          <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-1.5 rounded-card bg-ink p-1.5 shadow-[0_20px_40px_-12px_rgba(0,0,0,.5)]">
+            <a href={business.phone.href} className="flex h-12 items-center justify-center gap-1.5 rounded-btn text-sm font-semibold text-white">
               <Icon name="phone" className="size-4 text-neon" /> {t.call}
             </a>
-            <a href={waHref(t.whatsappText)} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-1.5 rounded-full text-sm font-semibold text-white">
+            <a href={waHref(t.whatsappText)} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-1.5 rounded-btn text-sm font-semibold text-white">
               <Icon name="whatsapp" className="size-4 text-neon" /> {t.whatsapp}
             </a>
-            <Link href={href(locale, "book")} className="flex h-12 items-center justify-center rounded-full bg-neon font-display text-sm font-bold text-ink [font-stretch:112%]">
+            <Link href={href(locale, "book")} className="flex h-12 items-center justify-center rounded-btn bg-neon text-sm font-semibold text-ink">
               {t.book}
             </Link>
           </div>

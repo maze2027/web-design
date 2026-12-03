@@ -1,22 +1,22 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
-import { Magnetic } from "@/components/motion/Magnetic";
 
-type Variant = "neon" | "ghost-dark" | "ghost-light" | "ink";
-const styles: Record<Variant, string> = {
-  neon: "bg-neon text-ink hover:shadow-[0_0_0_6px_rgba(1,255,21,.18),0_18px_50px_-10px_rgba(1,255,21,.55)]",
-  "ghost-dark": "border border-white/18 text-white hover:border-neon/70 hover:bg-white/5",
-  "ghost-light": "border border-ink/15 text-ink hover:border-ink/40 hover:bg-ink/[.03]",
-  ink: "bg-ink text-white hover:bg-graphite hover:shadow-[0_18px_40px_-12px_rgba(5,6,7,.6)]",
+type Variant = "neon" | "ink" | "paper" | "ghost-dark" | "ghost-light";
+const styles: Record<Variant, { btn: string; tile: string }> = {
+  neon: { btn: "bg-neon text-ink hover:bg-[#3dff4c]", tile: "bg-ink text-neon" },
+  ink: { btn: "bg-ink text-white hover:bg-ink-3", tile: "bg-neon text-ink" },
+  paper: { btn: "bg-paper text-ink hover:bg-sand", tile: "bg-ink text-neon" },
+  "ghost-dark": { btn: "border border-white/18 text-white hover:border-white/40 hover:bg-white/5", tile: "bg-white/10 text-neon" },
+  "ghost-light": { btn: "border border-ink/15 text-ink hover:border-ink/35 hover:bg-ink/[.03]", tile: "bg-ink text-neon" },
 };
 
+/** Pill-less rectangular button with an arrow tile, as in the design reference. */
 export function Button({
   href,
   children,
   variant = "neon",
   icon = "arrow",
   external,
-  magnetic = true,
   className = "",
   size = "md",
 }: {
@@ -25,26 +25,26 @@ export function Button({
   variant?: Variant;
   icon?: string | null;
   external?: boolean;
-  magnetic?: boolean;
   className?: string;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
 }) {
-  const cls = `group relative inline-flex whitespace-nowrap items-center justify-center gap-2.5 overflow-hidden rounded-full font-display font-bold tracking-[-0.01em] [font-stretch:112%] transition-[box-shadow,background-color,border-color,transform] duration-500 ease-[var(--ease-out-quint)] active:scale-[.97] ${
-    size === "lg" ? "h-15 px-8 text-[1.05rem]" : "h-12 px-6 text-[0.95rem]"
-  } ${styles[variant]} ${className}`;
+  const s = styles[variant];
+  const h = size === "lg" ? "h-[60px] text-[1.05rem] ps-6" : size === "sm" ? "h-11 text-[0.9rem] ps-4" : "h-[54px] text-[0.98rem] ps-5";
+  const tile = size === "sm" ? "size-8" : size === "lg" ? "size-11" : "size-10";
+  const cls = `group inline-flex items-center gap-3 whitespace-nowrap rounded-btn font-semibold transition-colors duration-300 active:scale-[.98] ${icon ? "pe-[7px]" : "pe-5"} ${h} ${s.btn} ${className}`;
   const inner = (
     <>
-      <span className="relative z-10">{children}</span>
+      <span>{children}</span>
       {icon ? (
-        <span className="relative z-10 grid size-6 place-items-center overflow-hidden">
-          <Icon name={icon} className="size-[18px] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-6 flip-rtl" />
-          <Icon name={icon} className="absolute size-[18px] -translate-x-6 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0 flip-rtl" />
+        <span className={`relative grid ${tile} shrink-0 place-items-center overflow-hidden rounded-[7px] ${s.tile}`}>
+          <Icon name={icon} className="size-[18px] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-10 flip-rtl" />
+          <Icon name={icon} className="absolute size-[18px] -translate-x-10 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0 flip-rtl" />
         </span>
       ) : null}
     </>
   );
   const isExternal = external || /^(https?:|tel:|mailto:)/.test(href);
-  const el = isExternal ? (
+  return isExternal ? (
     <a href={href} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       {inner}
     </a>
@@ -53,5 +53,4 @@ export function Button({
       {inner}
     </Link>
   );
-  return magnetic ? <Magnetic>{el}</Magnetic> : el;
 }

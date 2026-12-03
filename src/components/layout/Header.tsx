@@ -16,13 +16,13 @@ export function Header({ locale, nav, common }: { locale: Locale; nav: Nav; comm
   const pathname = usePathname();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
-  const [solid, setSolid] = useState(false);
+  const [raised, setRaised] = useState(false);
   const [open, setOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setSolid(y > 24);
-    setHidden(y > 320 && y > prev && !open);
+    setRaised(y > 24);
+    setHidden(y > 420 && y > prev && !open);
   });
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -39,14 +39,18 @@ export function Header({ locale, nav, common }: { locale: Locale; nav: Nav; comm
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-50"
-        animate={{ y: hidden ? "-110%" : "0%" }}
+        className="fixed inset-x-0 top-0 z-50 pt-3"
+        animate={{ y: hidden ? "-120%" : "0%" }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className={`transition-[background-color,border-color,backdrop-filter] duration-500 ${solid || open ? "glass border-b border-white/8" : "border-b border-transparent"}`}>
-          <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
+        <div className="container-x">
+          <div
+            className={`flex h-[68px] items-center justify-between gap-4 rounded-card bg-paper ps-4 pe-2 transition-shadow duration-500 sm:ps-5 ${
+              raised || open ? "shadow-[0_12px_40px_-18px_rgba(20,21,23,.35)]" : "shadow-[0_1px_0_rgba(20,21,23,.04)]"
+            }`}
+          >
             <Link href={href(locale, "home")} className="shrink-0" aria-label="JK Speedy Driving School, home">
-              <Logo className="h-[52px] w-auto" priority />
+              <Logo variant="light" className="h-11 w-auto" priority />
             </Link>
             <nav aria-label="Main" className="hidden lg:block">
               <ul className="flex items-center gap-1">
@@ -57,27 +61,29 @@ export function Header({ locale, nav, common }: { locale: Locale; nav: Nav; comm
                       <Link
                         href={l.to}
                         aria-current={active ? "page" : undefined}
-                        className={`group relative rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors ${active ? "text-neon" : "text-white/80 hover:text-white"}`}
+                        className={`rounded-btn px-3.5 py-2 text-[0.95rem] font-medium transition-colors ${active ? "bg-canvas text-ink" : "text-muted hover:text-ink"}`}
                       >
                         {l.label}
-                        <span className={`absolute inset-x-4 -bottom-0.5 h-[2px] origin-left rounded bg-neon transition-transform duration-500 ease-[var(--ease-out-expo)] ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
                       </Link>
                     </li>
                   );
                 })}
               </ul>
             </nav>
-            <div className="flex items-center gap-2.5">
-              <a href={business.phone.href} className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-white/85 transition-colors hover:text-neon xl:inline-flex">
+            <div className="flex items-center gap-2">
+              <a href={business.phone.href} className="hidden items-center gap-2 px-2 text-[0.95rem] font-semibold text-ink transition-colors hover:text-green-ink xl:inline-flex">
                 <Icon name="phone" className="size-4" />
                 {business.phone.display}
               </a>
               <LangSwitch locale={locale} label={common.languageLabel} short={common.languageShort} />
               <Link
                 href={href(locale, "book")}
-                className="hidden h-10 items-center gap-2 rounded-full bg-neon px-5 font-display text-sm font-bold text-ink transition-shadow duration-500 [font-stretch:112%] hover:shadow-[0_0_0_5px_rgba(1,255,21,.2),0_10px_30px_-6px_rgba(1,255,21,.6)] sm:inline-flex"
+                className="group hidden h-[52px] items-center gap-3 rounded-btn bg-neon pe-1.5 ps-4 font-semibold text-ink transition-colors hover:bg-[#3dff4c] sm:inline-flex"
               >
                 {common.book}
+                <span className="grid size-10 place-items-center rounded-[7px] bg-ink text-neon">
+                  <Icon name="arrow" className="size-[18px] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0.5 flip-rtl" />
+                </span>
               </Link>
               <button
                 type="button"
@@ -85,7 +91,7 @@ export function Header({ locale, nav, common }: { locale: Locale; nav: Nav; comm
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? common.close : common.menu}
-                className="grid size-10 place-items-center rounded-full border border-white/15 text-white lg:hidden"
+                className="grid size-[52px] place-items-center rounded-btn bg-ink text-white lg:hidden"
               >
                 <Icon name={open ? "x" : "menu"} className="size-5" />
               </button>
@@ -98,28 +104,32 @@ export function Header({ locale, nav, common }: { locale: Locale; nav: Nav; comm
         {open ? (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 bg-ink pt-[var(--header-h)] lg:hidden"
-            initial={{ clipPath: "circle(0% at 100% 0%)" }}
-            animate={{ clipPath: "circle(150% at 100% 0%)" }}
-            exit={{ clipPath: "circle(0% at 100% 0%)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-40 bg-canvas pt-[calc(68px+1.5rem)] lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
           >
-            <div className="grid-bg absolute inset-0 opacity-30" aria-hidden />
-            <nav aria-label="Mobile" className="container-x relative flex h-full flex-col pb-10 pt-8">
-              <ul className="space-y-1">
-                {[{ label: nav.book, to: href(locale, "book") }, ...links].map((l, i) => (
-                  <motion.li key={l.to} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-                    <Link href={l.to} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-white/10 py-5 font-display text-4xl font-extrabold text-white [font-stretch:120%]">
+            <nav aria-label="Mobile" className="container-x flex h-full flex-col pb-8 pt-4">
+              <ul className="card divide-y divide-line px-5">
+                {[...links, { label: nav.book, to: href(locale, "book") }].map((l, i) => (
+                  <motion.li key={l.to} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
+                    <Link href={l.to} onClick={() => setOpen(false)} className="flex items-center justify-between py-5 font-display text-[2rem] font-semibold leading-none text-ink">
                       {l.label}
-                      <Icon name="arrow" className="size-6 text-neon flip-rtl" />
+                      <span className="grid size-9 place-items-center rounded-[7px] bg-ink text-neon">
+                        <Icon name="arrow" className="size-4 flip-rtl" />
+                      </span>
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-auto space-y-3">
-                <a href={business.phone.href} className="flex h-14 items-center justify-center gap-2 rounded-full bg-neon font-display font-bold text-ink">
-                  <Icon name="phone" className="size-5" /> {business.phone.display}
+              <div className="mt-auto grid grid-cols-2 gap-2">
+                <a href={business.phone.href} className="flex h-14 items-center justify-center gap-2 rounded-btn bg-ink font-semibold text-white">
+                  <Icon name="phone" className="size-5 text-neon" /> {common.callUs}
                 </a>
+                <Link href={href(locale, "book")} onClick={() => setOpen(false)} className="flex h-14 items-center justify-center rounded-btn bg-neon font-semibold text-ink">
+                  {common.book}
+                </Link>
               </div>
             </nav>
           </motion.div>

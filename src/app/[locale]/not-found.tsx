@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { Road } from "@/components/ui/Road";
 
 export default function NotFound() {
   return (
-    <section className="grain relative isolate flex min-h-[80svh] items-center overflow-hidden bg-ink pt-[var(--header-h)] text-white">
-      <Road className="-z-10 h-1/2" speed="2s" />
-      <div className="container-x text-center">
-        <p className="font-display text-[clamp(6rem,20vw,14rem)] font-black italic leading-none text-neon glow-text [font-stretch:125%]">404</p>
-        <h1 className="mt-4 text-h2">Wrong turn. · Te equivocaste de salida.</h1>
-        <div className="mt-10 flex justify-center gap-3">
-          <Link href="/en" className="rounded-full bg-neon px-6 py-3 font-bold text-ink">Home</Link>
-          <Link href="/es" className="rounded-full border border-white/20 px-6 py-3 font-bold">Inicio</Link>
+    <section className="pt-[calc(68px+1.5rem)]">
+      <div className="container-x">
+        <div className="on-dark flex min-h-[70svh] flex-col items-center justify-center rounded-frame bg-ink p-8 text-center text-white">
+          <p className="font-display text-[clamp(6rem,20vw,14rem)] font-semibold leading-none text-neon">404</p>
+          <h1 className="mt-4 text-h2">Wrong turn. · Te equivocaste de salida.</h1>
+          <span className="lane mt-8 w-40 text-white/20" aria-hidden />
+          <div className="mt-10 flex justify-center gap-3">
+            <Link href="/en" className="rounded-btn bg-neon px-6 py-3.5 font-semibold text-ink">Home</Link>
+            <Link href="/es" className="rounded-btn border border-white/20 px-6 py-3.5 font-semibold">Inicio</Link>
+          </div>
         </div>
       </div>
     </section>

@@ -1,75 +1,78 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   JK Speedy design tokens, taken from the logo:
-   neon #01FF15 · deep green #00A60D · white · light gray #E6E7E8 · mid gray #808285 · black
-   Contrast rules (WCAG 2.2):
-   - neon on ink ............. 14.9:1 ✓ (text OK on dark)
-   - neon on mist/white ...... 1.3:1  ✗ never text on light, decorative only
-   - green-ink #007A0A on mist 5.2:1  ✓ green text on light
-   - steel #9A9C9F on ink .... 7.3:1  ✓ secondary text on dark
-   - ink-soft #4A4E4C on mist  8.0:1  ✓ secondary text on light
-   - ink on neon (buttons) ... 14.9:1 ✓
+   JK Speedy design tokens. Layout language: warm canvas, floating cards,
+   condensed headlines. Accent = the logo's neon green (#01FF15).
+   Contrast (WCAG 2.2):
+   - ink #141517 on canvas #ECECE8 ... 15.6:1   - muted #626469 on white ... 6.0:1 / on canvas 5.1:1
+   - neon on ink ..................... 14.4:1   - muted-dark #A1A3A8 on ink ... 7.6:1
+   - green-ink #007A0A on white ....... 5.5:1   - ink on neon ................. 14.4:1
+   Neon is never used for text on light backgrounds (decorative / fills only).
 --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #050607;
-  --color-carbon: #0b0e0c;
-  --color-graphite: #131815;
-  --color-asphalt: #1c221f;
-  --color-edge: #26302b;
+  --color-canvas: #ecece8;
+  --color-paper: #ffffff;
+  --color-sand: #e2e2dd;
+  --color-line: #d9d9d4;
+  --color-ink: #141517;
+  --color-ink-2: #1d1f22;
+  --color-ink-3: #27292d;
+  --color-night: #0f1012;
+  --color-edge: #303237;
+  --color-muted: #626469;
+  --color-muted-dark: #a1a3a8;
   --color-neon: #01ff15;
-  --color-neon-soft: #7dff86;
-  --color-green-deep: #00a60d;
+  --color-neon-deep: #00a60d;
+  --color-neon-wash: #dcffdf;
   --color-green-ink: #007a0a;
-  --color-mist: #f3f4f3;
-  --color-cloud: #e6e7e8;
-  --color-line: #d7d9d8;
-  --color-steel: #9a9c9f;
-  --color-gray-logo: #808285;
-  --color-ink-soft: #4a4e4c;
-  --color-signal-red: #ff3b30;
-  --color-signal-amber: #ffb800;
   --color-confirm: #ffd60a;
   --color-danger: #c0261b;
 
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-display-face), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Dot Fix", var(--font-body-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --text-mega: clamp(2.7rem, 1.2rem + 6.4vw, 7rem);
-  --text-mega--line-height: 0.92;
-  --text-hero: clamp(2.6rem, 0.9rem + 5.6vw, 6.1rem);
-  --text-hero--line-height: 0.95;
-  --text-h1: clamp(2.4rem, 1.4rem + 4.2vw, 5rem);
-  --text-h1--line-height: 0.96;
-  --text-h2: clamp(2rem, 1.25rem + 3vw, 4rem);
-  --text-h2--line-height: 0.98;
-  --text-h3: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
-  --text-h3--line-height: 1.15;
-  --text-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.3rem);
-  --text-lead--line-height: 1.55;
+  --text-hero: clamp(2.9rem, 1.4rem + 5.4vw, 6.2rem);
+  --text-hero--line-height: 0.98;
+  --text-h1: clamp(2.6rem, 1.6rem + 4vw, 5rem);
+  --text-h1--line-height: 1;
+  --text-h2: clamp(2.2rem, 1.5rem + 2.8vw, 4rem);
+  --text-h2--line-height: 1.02;
+  --text-statement: clamp(2rem, 1.2rem + 3.2vw, 4rem);
+  --text-statement--line-height: 1.12;
+  --text-h3: clamp(1.4rem, 1.2rem + 0.7vw, 1.9rem);
+  --text-h3--line-height: 1.1;
+  --text-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.22rem);
+  --text-lead--line-height: 1.6;
 
-  --radius-card: 28px;
+  --radius-frame: 28px;
+  --radius-card: 18px;
+  --radius-btn: 10px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
-  --animate-lane: lane 0.9s linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-quint) infinite;
-  --animate-spin-slow: spin 6s linear infinite;
+}
+
+/* Overpass's middle dot sits off-center with uneven spacing: borrow it from a system sans. */
+@font-face {
+  font-family: "Dot Fix";
+  src: local("Helvetica Neue"), local("Helvetica"), local("Arial"), local("Segoe UI"), local("Roboto"), local("Liberation Sans"), local("DejaVu Sans");
+  unicode-range: U+00B7;
 }
 
 @layer base {
   :root {
-    --header-h: 76px;
+    --header-h: 92px;
     -webkit-tap-highlight-color: transparent;
   }
   html {
     scroll-padding-top: calc(var(--header-h) + 16px);
     text-size-adjust: 100%;
-    background: var(--color-ink);
+    background: var(--color-canvas);
   }
   body {
-    background: var(--color-mist);
+    background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -78,18 +81,17 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-stretch: 118%;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
   :focus-visible {
-    outline: 3px solid var(--color-neon);
+    outline: 3px solid var(--color-neon-deep);
     outline-offset: 3px;
     border-radius: 8px;
   }
-  .on-light :focus-visible { outline-color: var(--color-green-ink); }
+  .on-dark :focus-visible { outline-color: var(--color-neon); }
   ::selection { background: var(--color-neon); color: var(--color-ink); }
   [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
   [dir="rtl"] .flip-rtl { transform: scaleX(-1); }
@@ -98,103 +100,42 @@
 @layer components {
   .container-x {
     width: 100%;
-    max-width: 1320px;
+    max-width: 1340px;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    padding-inline: clamp(1rem, 4vw, 3.75rem);
   }
-  .section-y { padding-block: clamp(5rem, 10vw, 9rem); }
+  .section-y { padding-block: clamp(5rem, 9vw, 8.5rem); }
 
-  /* Italic, extra-wide accent words like the logo wordmark */
-  .accent {
-    font-style: italic;
-    font-stretch: 125%;
-    color: var(--color-neon);
-  }
-  .on-light .accent { color: var(--color-green-ink); }
+  /* Accent words: neon on dark, deep green on light */
+  .accent { color: var(--color-green-ink); }
+  .on-dark .accent { color: var(--color-neon); }
 
-  .eyebrow {
+  .kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 700;
-    font-stretch: 125%;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-green-ink);
   }
-  .eyebrow::before {
+  .on-dark .kicker { color: var(--color-neon); }
+  .kicker::before {
     content: "";
-    width: 28px;
-    height: 3px;
-    border-radius: 3px;
-    background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px);
+    width: 7px;
+    height: 7px;
+    border-radius: 9px;
+    background: currentColor;
   }
 
-  .glass {
-    background: color-mix(in oklab, var(--color-ink) 72%, transparent);
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  }
-
-  /* Subtle film grain for dark sections */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.06;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Dotted grid backdrop */
-  .grid-bg {
-    background-image: radial-gradient(color-mix(in oklab, var(--color-neon) 22%, transparent) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-  .grid-bg-light {
-    background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 12%, transparent) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-
-  /* Lane divider like the logo's dashed stripes */
-  .lane-dashes {
+  /* Dashed lane divider, from the logo's stripes */
+  .lane {
     height: 4px;
-    border-radius: 4px;
-    background: repeating-linear-gradient(90deg, var(--color-neon) 0 22px, transparent 22px 34px);
+    background: repeating-linear-gradient(90deg, currentColor 0 18px, transparent 18px 30px);
   }
 
-  /* Neon text glow */
-  /* drop-shadow (not text-shadow) so the glow isn't clipped by word-reveal masks */
-  .glow { filter: drop-shadow(0 0 22px color-mix(in oklab, var(--color-neon) 50%, transparent)); }
-  .glow-text { text-shadow: 0 0 28px color-mix(in oklab, var(--color-neon) 55%, transparent); }
-
-  /* Spotlight card: follows --mx / --my set from JS */
-  .spotlight { position: relative; isolation: isolate; }
-  .spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.4s var(--ease-out-quint);
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-neon) 16%, transparent), transparent 60%);
-  }
-  .spotlight:hover::before { opacity: 1; }
-
-  /* Rotating neon border (featured cards) */
-  .neon-border { position: relative; isolation: isolate; }
-  .neon-border::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    z-index: -1;
-    border-radius: calc(var(--radius-card) + 2px);
-    background: conic-gradient(from var(--angle, 0deg), transparent 0 60%, var(--color-neon) 75%, transparent 90%);
-    animation: border-spin 4s linear infinite;
-  }
+  .card { background: var(--color-paper); border-radius: var(--radius-card); }
+  .card-dark { background: var(--color-ink-2); border-radius: var(--radius-card); }
 
   .confirm-badge {
     display: inline-flex;
@@ -203,29 +144,24 @@
     padding: 0.1rem 0.45rem;
     border: 1.5px dashed var(--color-confirm);
     border-radius: 6px;
-    background: color-mix(in oklab, var(--color-confirm) 18%, transparent);
+    background: color-mix(in oklab, var(--color-confirm) 22%, transparent);
     color: inherit;
     font: 700 0.62rem/1.4 var(--font-sans);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     vertical-align: middle;
     white-space: nowrap;
   }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes border-spin { to { --angle: 360deg; } }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes lane { to { stroke-dashoffset: -60; } }
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-neon) 55%, transparent); }
-  80%, 100% { box-shadow: 0 0 0 18px transparent; }
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-neon) 60%, transparent); }
+  80%, 100% { box-shadow: 0 0 0 12px transparent; }
 }
-@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes ken-burns { from { transform: scale(1.12); } to { transform: scale(1); } }
 
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
@@ -239,17 +175,4 @@ html.lenis, html.lenis body { height: auto; }
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .neon-border::after { animation: none; background: var(--color-neon); opacity: 0.6; }
 }
-
-/* Perspective road (Road.tsx) */
-.road-plane { transform: rotateX(74deg); transform-origin: 50% 100%; }
-.road-dash {
-  background: repeating-linear-gradient(180deg, rgba(255,255,255,.45) 0 60px, transparent 60px 130px);
-  animation: road-move var(--road-speed, .7s) linear infinite;
-}
-.road-dash--neon {
-  background: repeating-linear-gradient(180deg, var(--color-neon) 0 70px, transparent 70px 130px);
-  filter: drop-shadow(0 0 8px var(--color-neon));
-}
-@keyframes road-move { from { background-position-y: 0; } to { background-position-y: 130px; } }

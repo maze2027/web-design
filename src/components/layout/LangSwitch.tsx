@@ -18,9 +18,9 @@ export function LangSwitch({ locale, label, short, className = "" }: { locale: L
       onClick={() => {
         document.cookie = `NEXT_LOCALE=${other};path=/;max-age=31536000;samesite=lax`;
       }}
-      className={`inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 px-3.5 font-display text-[0.8rem] font-bold tracking-wider text-white transition-colors hover:border-neon/70 hover:text-neon [font-stretch:120%] ${className}`}
+      className={`inline-flex h-[52px] items-center gap-2 rounded-btn bg-canvas px-4 text-[0.9rem] font-semibold tracking-wide text-ink transition-colors hover:bg-sand ${className}`}
     >
-      <span className="size-1.5 rounded-full bg-neon" />
+      <span className="size-2 rounded-full bg-neon-deep" />
       {short}
     </Link>
   );

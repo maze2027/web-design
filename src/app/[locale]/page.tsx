@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/sections/Marquee";
-import { Stats } from "@/components/sections/Stats";
-import { LessonsGrid } from "@/components/sections/LessonsGrid";
-import { Journey } from "@/components/sections/Journey";
-import { Why } from "@/components/sections/Why";
+import { Statement } from "@/components/sections/Statement";
+import { Stops } from "@/components/sections/Stops";
+import { Courses } from "@/components/sections/Courses";
 import { Reviews } from "@/components/sections/Reviews";
 import { Team } from "@/components/sections/Team";
+import { Promos } from "@/components/sections/Promos";
 import { Pricing } from "@/components/sections/Pricing";
 import { Beyond } from "@/components/sections/Beyond";
-import { Faq } from "@/components/sections/Faq";
-import { Promos } from "@/components/sections/Promos";
 import { Docs } from "@/components/sections/Docs";
+import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getDict } from "@/lib/dict";
 import { href, type Locale } from "@/lib/i18n";
@@ -32,30 +28,18 @@ export default async function Home({ params }: P) {
   const book = href(locale, "book");
   return (
     <>
-      <Hero t={d.hero} bookHref={book} bookLabel={d.common.book} callLabel={d.common.call} ratingLabel={d.common.googleRating} reviewsLabel={d.common.reviews} ownership={d.common.ownership} />
-      <Marquee items={d.marquee} />
-      <Stats items={d.stats} />
-      <section className="on-light bg-mist pb-24 pt-24 sm:pb-32">
-        <div className="container-x">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading eyebrow={d.lessonsIntro.eyebrow} title={d.lessonsIntro.title} accent={d.lessonsIntro.titleAccent} sub={d.lessonsIntro.sub} />
-            <Button href={href(locale, "lessons")} variant="ghost-light">{d.common.seeAll}</Button>
-          </div>
-          <div className="mt-14">
-            <LessonsGrid items={d.lessons} />
-          </div>
-        </div>
-      </section>
-      <Journey eyebrow={d.journey.eyebrow} title={d.journey.title} accent={d.journey.titleAccent} sub={d.journey.sub} steps={d.journey.steps} />
-      <Why t={d.why} />
-      <Reviews t={d.reviews} readLabel={d.common.readReviews} reviewsLabel={d.common.reviews} ratingLabel={d.common.googleRating} />
-      <Team t={d.team} />
-      <Promos t={d.promos} bookHref={book} />
+      <Hero t={d.hero} bookHref={book} offersHref={href(locale, "home", "offers")} bookLabel={d.common.book} callLabel={d.common.call} />
+      <Statement t={d.statement} />
+      <Stops t={d.stops} />
+      <Courses t={d.courses} lessons={d.lessons} bookHref={book} bookLabel={d.courses.book} allHref={href(locale, "lessons")} allLabel={d.common.seeAll} />
       <Pricing t={d.pricing} bookHref={book} bookLabel={d.common.book} />
-      <Beyond t={d.beyond} ctaHref={href(locale, "services")} dark />
+      <Promos t={d.promos} bookHref={book} />
+      <Team t={d.team} bookHref={book} bookLabel={d.common.book} />
+      <Reviews t={d.reviews} readLabel={d.common.readReviews} reviewsLabel={d.common.reviews} ratingLabel={d.common.googleRating} />
+      <Beyond t={d.beyond} ctaHref={href(locale, "services")} />
       <Docs t={d.docs} />
-      <Faq t={d.faq} />
-      <FinalCta t={d.finalCta} bookHref={book} bookLabel={d.common.book} callLabel={d.common.callUs} whatsappText={d.common.whatsappText} />
+      <Faq t={d.faq} callLabel={d.common.callUs} />
+      <FinalCta t={d.finalCta} bookHref={book} bookLabel={d.common.book} whatsappText={d.common.whatsappText} hoursLine={d.footer.hoursLine} lessonsLine={d.footer.lessonsLine} />
       <JsonLd data={faqSchema(d)} />
     </>
   );

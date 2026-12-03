@@ -2,23 +2,39 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/motion/Reveal";
+import { SplitWords } from "@/components/motion/SplitWords";
+import { business } from "@/config/business";
 import type { Dict } from "@/content/en";
 
-export function Faq({ t }: { t: Dict["faq"] }) {
+export function Faq({ t, callLabel }: { t: Dict["faq"]; callLabel: string }) {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
   return (
-    <section id="faq" className="on-light section-y bg-mist">
-      <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading eyebrow={t.eyebrow} title={t.title} accent={t.titleAccent} />
+    <section id="faq" className="container-x">
+      <div className="on-dark grid gap-10 rounded-frame bg-ink p-[clamp(1.25rem,4vw,3.5rem)] text-white lg:grid-cols-[0.85fr_1.4fr] lg:gap-14">
+        <div className="lg:sticky lg:top-[calc(68px+3rem)] lg:self-start lg:py-4">
+          <Reveal>
+            <p className="kicker">{t.eyebrow}</p>
+          </Reveal>
+          <h2 className="mt-4 text-h2">
+            <SplitWords text={t.title} accent={t.titleAccent} />
+          </h2>
+          <Reveal delay={0.15}>
+            <p className="mt-6 max-w-sm text-muted-dark">{t.aside}</p>
+            <div className="mt-8">
+              <Button href={business.phone.href} icon="phone">
+                {callLabel} · {business.phone.display}
+              </Button>
+            </div>
+          </Reveal>
         </div>
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="rounded-card bg-ink-2 px-5 sm:px-7">
           {t.items.map((f, i) => {
             const isOpen = open === i;
             return (
-              <li key={f.q}>
+              <li key={f.q} className="border-b border-dashed border-white/12 last:border-b-0">
                 <h3>
                   <button
                     type="button"
@@ -26,11 +42,11 @@ export function Faq({ t }: { t: Dict["faq"] }) {
                     aria-expanded={isOpen}
                     aria-controls={`${base}-a${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-center justify-between gap-6 py-6 text-start font-display text-lg font-bold tracking-tight [font-stretch:108%] sm:text-xl"
+                    className="group flex w-full items-center justify-between gap-6 py-5 text-start font-sans text-[1.05rem] font-semibold sm:text-lg"
                   >
-                    <span className="transition-colors group-hover:text-green-ink">{f.q}</span>
-                    <span className={`grid size-10 shrink-0 place-items-center rounded-full transition-all duration-500 ease-[var(--ease-out-expo)] ${isOpen ? "rotate-45 bg-neon text-ink" : "bg-ink text-neon"}`}>
-                      <Icon name="plus" className="size-5" />
+                    <span className={`transition-colors ${isOpen ? "text-white" : "text-white/85 group-hover:text-white"}`}>{f.q}</span>
+                    <span className={`grid size-9 shrink-0 place-items-center rounded-[8px] transition-all duration-500 ease-[var(--ease-out-expo)] ${isOpen ? "bg-neon text-ink" : "bg-white/8 text-neon"}`}>
+                      <Icon name="plus" className={`size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] ${isOpen ? "rotate-45" : ""}`} />
                     </span>
                   </button>
                 </h3>
@@ -46,7 +62,7 @@ export function Faq({ t }: { t: Dict["faq"] }) {
                       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-7 pe-14 text-ink-soft">{f.a}</p>
+                      <p className="max-w-2xl pb-6 pe-12 text-muted-dark">{f.a}</p>
                     </motion.div>
                   ) : null}
                 </AnimatePresence>

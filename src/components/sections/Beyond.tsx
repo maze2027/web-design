@@ -1,39 +1,41 @@
 import { Reveal } from "@/components/motion/Reveal";
-import { SpotlightGroup } from "@/components/motion/Spotlight";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import type { Dict } from "@/content/en";
 
-export function Beyond({ t, ctaHref, heading = true, dark = false }: { t: Dict["beyond"]; ctaHref: string; heading?: boolean; dark?: boolean }) {
+/** License & paperwork services, as white cards on the canvas. */
+export function Beyond({ t, ctaHref, heading = true }: { t: Dict["beyond"]; ctaHref: string; heading?: boolean }) {
   return (
-    <section className={`section-y relative overflow-hidden ${dark ? "grain bg-ink text-white" : "on-light bg-mist"}`}>
-      <div className="container-x relative">
+    <section className={heading ? "pt-[clamp(5rem,9vw,8.5rem)]" : "pb-[clamp(4rem,8vw,7rem)] pt-3"}>
+      <div className="container-x">
         {heading ? (
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading dark={dark} eyebrow={t.eyebrow} title={t.title} accent={t.titleAccent} sub={t.sub} />
-            <Button href={ctaHref} variant={dark ? "ghost-dark" : "ink"}>{t.cta}</Button>
+          <div className="mb-14 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading eyebrow={t.eyebrow} title={t.title} accent={t.titleAccent} sub={t.sub} />
+            <Button href={ctaHref} variant="ink">{t.cta}</Button>
           </div>
         ) : null}
-        <SpotlightGroup className={`grid gap-5 md:grid-cols-3 ${heading ? "mt-14" : ""}`}>
+        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {t.cards.map((c, i) => (
-            <Reveal key={c.title} delay={i * 0.1} className="spotlight group relative overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-graphite p-8 text-white">
-              <span aria-hidden className="absolute -right-6 -top-6 font-display text-[9rem] font-black italic leading-none text-white/[.04] [font-stretch:125%]">{i + 1}</span>
-              <span className="grid size-14 place-items-center rounded-2xl bg-neon text-ink transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
-                <Icon name={c.icon} className="size-7" />
-              </span>
-              <h3 className="mt-8 text-h3">{c.title}</h3>
-              <p className="mt-3 text-steel">{c.body}</p>
+            <Reveal as="li" key={c.title} delay={(i % 3) * 0.08} className="card group flex flex-col p-7">
+              <div className="flex items-start justify-between">
+                <span className="grid size-12 place-items-center rounded-[12px] bg-ink text-neon transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-6">
+                  <Icon name={c.icon} className="size-6" />
+                </span>
+                <span className="font-display text-lg font-semibold text-muted">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <h3 className="mt-10 text-h3 text-ink">{c.title}</h3>
+              <p className="mt-3 text-muted">{c.body}</p>
               {c.list.length ? (
-                <ul className="mt-5 flex flex-wrap gap-2">
+                <ul className="mt-5 flex flex-wrap gap-1.5">
                   {c.list.map((x) => (
-                    <li key={x} className="rounded-full border border-white/12 px-3 py-1 text-sm text-white/85 transition-colors group-hover:border-neon/30">{x}</li>
+                    <li key={x} className="rounded-full bg-canvas px-3 py-1 text-sm font-medium text-ink">{x}</li>
                   ))}
                 </ul>
               ) : null}
             </Reveal>
           ))}
-        </SpotlightGroup>
+        </ul>
       </div>
     </section>
   );

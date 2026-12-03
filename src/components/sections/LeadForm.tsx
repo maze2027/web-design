@@ -8,9 +8,9 @@ import type { Dict } from "@/content/en";
 
 type F = Dict["form"];
 const field =
-  "peer h-14 w-full rounded-2xl border border-line bg-white px-4 pt-4 text-ink outline-none transition-[border-color,box-shadow] placeholder-transparent focus:border-ink focus:shadow-[0_0_0_4px_rgba(1,255,21,.35)]";
+  "peer h-14 w-full rounded-btn border border-transparent bg-canvas px-4 pt-4 text-ink outline-none transition-[border-color,box-shadow] placeholder-transparent focus:border-ink focus:bg-paper focus:shadow-[0_0_0_4px_rgba(1,255,21,.35)]";
 const floating =
-  "pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-soft transition-all duration-300 peer-focus:top-3.5 peer-focus:text-xs peer-focus:font-semibold peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:font-semibold";
+  "pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted transition-all duration-300 peer-focus:top-3.5 peer-focus:text-xs peer-focus:font-semibold peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:font-semibold";
 
 function Chips<T extends string>({ name, options, value, onChange, multi }: { name: string; options: Record<T, string>; value: T[]; onChange: (v: T[]) => void; multi?: boolean }) {
   return (
@@ -24,7 +24,7 @@ function Chips<T extends string>({ name, options, value, onChange, multi }: { na
             role={multi ? "checkbox" : "radio"}
             aria-checked={on}
             onClick={() => onChange(multi ? (on ? value.filter((x) => x !== k) : [...value, k]) : [k])}
-            className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-300 active:scale-95 ${on ? "border-ink bg-ink text-neon" : "border-line bg-white text-ink hover:border-ink/40"}`}
+            className={`rounded-btn border px-4 py-2.5 text-sm font-semibold transition-all duration-300 active:scale-95 ${on ? "border-ink bg-ink text-neon" : "border-line bg-canvas text-ink hover:border-ink/40"}`}
           >
             {on ? <Icon name="check" className="-ms-1 me-1.5 inline size-3.5" strokeWidth={3} /> : null}
             {options[k]}
@@ -81,7 +81,7 @@ export function LeadForm({ t, locale, defaultLanguage }: { t: F; locale: string;
   }
 
   return (
-    <div className="on-light relative">
+    <div className="relative">
       <AnimatePresence mode="wait">
         {status === "done" ? (
           <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex min-h-[420px] flex-col items-center justify-center text-center" role="status">
@@ -90,7 +90,7 @@ export function LeadForm({ t, locale, defaultLanguage }: { t: F; locale: string;
               <motion.path d="M24 41 L35 52 L57 29" fill="none" stroke="#01ff15" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }} />
             </svg>
             <h3 className="mt-6 text-h3">{t.successTitle}</h3>
-            <p className="mt-3 text-ink-soft">
+            <p className="mt-3 text-muted">
               {t.successBody} <a className="font-semibold text-green-ink underline" href={business.phone.href}>{business.phone.display}</a>.
             </p>
           </motion.div>
@@ -134,7 +134,7 @@ export function LeadForm({ t, locale, defaultLanguage }: { t: F; locale: string;
             </label>
             {/* honeypot */}
             <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-            <label className="flex items-start gap-3 text-xs leading-relaxed text-ink-soft">
+            <label className="flex items-start gap-3 text-xs leading-relaxed text-muted">
               <input name="consent" type="checkbox" className="mt-0.5 size-4 shrink-0 accent-[var(--color-green-ink)]" />
               {t.consent}
             </label>
@@ -147,7 +147,7 @@ export function LeadForm({ t, locale, defaultLanguage }: { t: F; locale: string;
             <button
               type="submit"
               disabled={status === "sending"}
-              className="group relative flex h-15 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-ink font-display text-lg font-bold text-white transition-shadow [font-stretch:112%] hover:shadow-[0_20px_50px_-15px_rgba(5,6,7,.6)] disabled:opacity-70"
+              className="group relative flex h-15 w-full items-center justify-center gap-2 overflow-hidden rounded-btn bg-ink text-lg font-semibold text-white transition-shadow disabled:opacity-70"
             >
               <span className="absolute inset-0 origin-left scale-x-0 bg-neon transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100" />
               <span className="relative transition-colors duration-500 group-hover:text-ink">{status === "sending" ? t.sending : t.submit}</span>

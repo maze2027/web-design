@@ -1,18 +1,19 @@
 import localFont from "next/font/local";
 
-/** Archivo variable (wght 100–900, wdth 62–125): wide italic accents echo the logo wordmark. */
-export const archivo = localFont({
+/** Condensed display face for headlines. */
+export const display = localFont({
   src: [
-    { path: "../fonts/archivo-latin-standard-normal.woff2", style: "normal", weight: "100 900" },
-    { path: "../fonts/archivo-latin-standard-italic.woff2", style: "italic", weight: "100 900" },
+    { path: "../fonts/barlow-semi-condensed-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/barlow-semi-condensed-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/barlow-semi-condensed-latin-700-normal.woff2", weight: "700", style: "normal" },
   ],
-  variable: "--font-archivo",
+  variable: "--font-display-face",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
-export const inter = localFont({
-  src: [{ path: "../fonts/inter-latin-wght-normal.woff2", style: "normal", weight: "100 900" }],
-  variable: "--font-inter",
+/** Body face. */
+export const body = localFont({
+  src: [{ path: "../fonts/overpass-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-body-face",
   display: "swap",
 });

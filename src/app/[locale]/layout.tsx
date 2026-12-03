@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { archivo, inter } from "../fonts";
+import { display, body } from "../fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBar } from "@/components/layout/MobileBar";
@@ -13,7 +13,7 @@ import { isLocale, locales } from "@/lib/i18n";
 import { businessSchema } from "@/lib/schema";
 import { SITE_URL } from "@/config/business";
 
-export const viewport: Viewport = { themeColor: "#050607", colorScheme: "dark light" };
+export const viewport: Viewport = { themeColor: "#ecece8", colorScheme: "dark light" };
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL), formatDetection: { telephone: false } };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,9 +25,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   const d = getDict(locale);
   return (
-    <html lang={locale} dir="ltr" className={`${archivo.variable} ${inter.variable}`}>
+    <html lang={locale} dir="ltr" className={`${display.variable} ${body.variable}`}>
       <body>
-        <a href="#main" className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-neon px-5 py-3 font-bold text-ink focus:translate-y-0">
+        <a href="#main" className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-btn bg-neon px-5 py-3 font-semibold text-ink focus:translate-y-0">
           {d.common.skip}
         </a>
         <ScrollProgress />

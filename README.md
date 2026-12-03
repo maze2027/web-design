@@ -3,7 +3,7 @@
 Bilingual (EN / ES) marketing site for **JK Speedy Driving School**, 134 Somerset St, 2nd Floor, North Plainfield, NJ.
 Rebuilt from scratch around the real logo palette (neon `#01FF15`, deep green `#00A60D`, white, grays, black).
 
-**Stack:** Next.js 16 (App Router, static pages) · TypeScript · Tailwind CSS 4 · Motion (motion/react) · Lenis · self-hosted Archivo (variable width) + Inter. Deploys to Vercel with zero config.
+**Stack:** Next.js 16 (App Router, static pages) · TypeScript · Tailwind CSS 4 · Motion (motion/react) · Lenis · self-hosted Barlow Semi Condensed (headlines) + Overpass (body). Deploys to Vercel with zero config.
 
 ```bash
 npm install
@@ -27,6 +27,13 @@ ITIN help, suspended licenses & tickets, registration & plates, English classes,
 Interview decisions: start fresh · EN + ES · hybrid dark/light look · office hours + "lessons 7 days" · notary/MVC as a
 secondary page · leads → GoHighLevel + GHL calendar + call/WhatsApp · real photos to come from the client.
 
+## Design
+Layout language follows the reference site the client picked (drivana.framer.website), re-skinned to JK Speedy's
+brand: the logo's neon green (`#01FF15`) replaces the reference's yellow, and none of its copy or images are used.
+Warm gray canvas, floating white header card, framed photo hero with live widgets, scroll-sharpened statement,
+sticky "route" timeline, neon course carousel, ticket-stub packages, dark review wall and FAQ, neon closing band.
+Tokens live in `src/app/globals.css` (`@theme`). Neon is never used as text on light backgrounds (WCAG AA).
+
 ## [CONFIRM] before launch
 Visible dashed yellow badges mark every placeholder. Hide them all with `NEXT_PUBLIC_SHOW_CONFIRM=false` once verified.
 
@@ -37,7 +44,8 @@ Visible dashed yellow badges mark every placeholder. Hide them all with `NEXT_PU
 | Evaluation & road-test-day as separate packages | `pricing.plans`. Assets list them as services; confirm they're sold on their own |
 | MVC 6 Points link | `business.mvc6Points`. The checklist deliberately shows categories, not point values |
 | Package names / contents | `pricing.plans` in `src/content/en.ts` + `es.ts` |
-| Instructor photos, bios, languages | `team` in content files; photo slot in `src/components/sections/Team.tsx` |
+| Instructor photos, bios, languages, attributes | `team` in content files; photo slot in `src/components/sections/Team.tsx` |
+| Stock photos (Unsplash placeholders) | `src/config/images.ts`. Swap each for a client photo in `/public/photos`, then drop the `remotePatterns` entry in `next.config.ts` |
 | "Our story" copy (written from the profile, not from the owners) | `about.story` in content files |
 | GHL calendar widget URL | `NEXT_PUBLIC_GHL_CALENDAR_URL` |
 | GHL inbound webhook | `GHL_WEBHOOK_URL` (+ optional `GHL_WEBHOOK_SECRET`) |
