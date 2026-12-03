@@ -16,7 +16,7 @@ export function Pricing({ t, bookHref, bookLabel }: { t: Dict["pricing"]; bookHr
         <SectionHeading eyebrow={t.eyebrow} title={t.title} accent={t.titleAccent} sub={t.sub} align="center" />
         <div className="mt-16 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {t.plans.map((p, i) => {
-            const featured = i === 1;
+            const featured = i === 2;
             return (
               <Reveal
                 key={p.name}
@@ -26,6 +26,9 @@ export function Pricing({ t, bookHref, bookLabel }: { t: Dict["pricing"]; bookHr
                 }`}
               >
                 {featured ? <span className="absolute -top-3.5 start-8 rounded-full bg-neon px-3 py-1 text-xs font-black uppercase tracking-wider text-ink">{t.popular}</span> : null}
+                {p.promo ? (
+                  <span className="absolute -top-3.5 end-6 rotate-3 rounded-lg bg-neon px-3 py-1 font-display text-xs font-black uppercase text-ink shadow-[0_8px_24px_-6px_rgba(1,255,21,.9)] [font-stretch:115%]">{p.promo}</span>
+                ) : null}
                 <h3 className="text-h3">{p.name}</h3>
                 <p className={`mt-2 min-h-[3rem] text-sm ${featured ? "text-steel" : "text-ink-soft"}`}>{p.desc}</p>
                 <p className="mt-6 flex items-baseline gap-2">

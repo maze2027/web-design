@@ -31,6 +31,7 @@ export const business = {
   officeHours: [
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "20:00" },
   ],
+  mvc6Points: "https://www.nj.gov/mvc/license/6pointid.htm",
   social: {
     facebook: null as string | null, // [CONFIRM]
     instagram: null as string | null, // [CONFIRM]

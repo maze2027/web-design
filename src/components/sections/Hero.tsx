@@ -9,6 +9,7 @@ import { Gauge } from "./Gauge";
 import { business } from "@/config/business";
 
 type HeroT = {
+  promo: string;
   eyebrow: string;
   line1: string;
   line2pre: string;
@@ -51,6 +52,15 @@ export function Hero({ t, bookHref, bookLabel, callLabel, ratingLabel, reviewsLa
 
       <div className="container-x">
         <motion.div style={{ y, opacity }}>
+          <motion.a
+            {...fade(0.05)}
+            href="#offers"
+            className="group mb-6 flex w-fit max-w-full items-center gap-2.5 rounded-full border border-neon/40 bg-neon/10 py-1.5 pe-4 ps-1.5 text-sm font-semibold text-white transition-colors hover:bg-neon/20"
+          >
+            <span className="rounded-full bg-neon px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-ink">Promo</span>
+            {t.promo}
+            <Icon name="arrow" className="size-4 text-neon transition-transform group-hover:translate-x-1 flip-rtl" />
+          </motion.a>
           <motion.p {...fade(0.1)} className="eyebrow text-neon">{t.eyebrow}</motion.p>
           <h1 className="mt-6 text-hero">
             <span className="block text-white">

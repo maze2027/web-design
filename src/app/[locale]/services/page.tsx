@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { Beyond } from "@/components/sections/Beyond";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { Docs } from "@/components/sections/Docs";
 import { Button } from "@/components/ui/Button";
 import { business, waHref } from "@/config/business";
 import { getDict } from "@/lib/dict";
@@ -25,6 +26,7 @@ export default async function Services({ params }: P) {
         </div>
       </PageHero>
       <Beyond t={d.beyond} ctaHref={href(locale, "book")} heading={false} />
+      <Docs t={d.docs} />
       <FinalCta t={d.finalCta} bookHref={href(locale, "book")} bookLabel={d.common.book} callLabel={d.common.callUs} whatsappText={d.common.whatsappText} />
     </>
   );

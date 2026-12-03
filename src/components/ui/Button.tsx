@@ -29,7 +29,7 @@ export function Button({
   className?: string;
   size?: "md" | "lg";
 }) {
-  const cls = `group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full font-display font-bold tracking-[-0.01em] [font-stretch:112%] transition-[box-shadow,background-color,border-color,transform] duration-500 ease-[var(--ease-out-quint)] active:scale-[.97] ${
+  const cls = `group relative inline-flex whitespace-nowrap items-center justify-center gap-2.5 overflow-hidden rounded-full font-display font-bold tracking-[-0.01em] [font-stretch:112%] transition-[box-shadow,background-color,border-color,transform] duration-500 ease-[var(--ease-out-quint)] active:scale-[.97] ${
     size === "lg" ? "h-15 px-8 text-[1.05rem]" : "h-12 px-6 text-[0.95rem]"
   } ${styles[variant]} ${className}`;
   const inner = (

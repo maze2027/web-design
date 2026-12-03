@@ -9,7 +9,7 @@ const LIMIT = 5, WINDOW = 10 * 60 * 1000;
 
 const clean = (v: unknown, max = 500) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const LANGS = ["en", "es", "pt", "ar"];
-const SERVICES = ["lessons", "nervous", "teen", "road-test", "written", "notary", "other"];
+const SERVICES = ["six-hour", "six-hour-road", "road-test", "evaluation", "nervous", "paperwork", "english", "other"];
 const EXPERIENCE = ["none", "some", "ready", "licensed"];
 const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 

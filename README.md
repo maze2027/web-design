@@ -20,6 +20,10 @@ refreshers, home pick-up, 7-day lessons incl. evenings, ES/EN/PT/AR), notary, tr
 review quotes on the site (Julian C., Amy M., Alberto Q., a parent, two short snippets). Instructors **Katia** and **Don Julio**
 are named in those reviews.
 
+Client brief (six supplied assets: flyers, summer postcard, 6-point ID checklist…) added: learn-from-zero beginner classes,
+evaluations, the 6-hour package and 6-hour + road test package, "we take you to your road test", night/weekend scheduling,
+ITIN help, suspended licenses & tickets, registration & plates, English classes, the 6 Points of ID checklist, and promotions.
+
 Interview decisions: start fresh · EN + ES · hybrid dark/light look · office hours + "lessons 7 days" · notary/MVC as a
 secondary page · leads → GoHighLevel + GHL calendar + call/WhatsApp · real photos to come from the client.
 
@@ -28,7 +32,10 @@ Visible dashed yellow badges mark every placeholder. Hide them all with `NEXT_PU
 
 | Item | Where |
 |---|---|
-| Package prices | `PRICES` in `src/components/sections/Pricing.tsx` |
+| Package prices (none appear on any asset) | `PRICES` in `src/components/sections/Pricing.tsx` |
+| Promotions on/off | `promos.items[].active` in both content files. `$20 off 6-hour` and `5 students → 1 free class` are on; the `$25 summer 6-hour + road test` offer is built but **off** (seasonal) |
+| Evaluation & road-test-day as separate packages | `pricing.plans`. Assets list them as services; confirm they're sold on their own |
+| MVC 6 Points link | `business.mvc6Points`. The checklist deliberately shows categories, not point values |
 | Package names / contents | `pricing.plans` in `src/content/en.ts` + `es.ts` |
 | Instructor photos, bios, languages | `team` in content files; photo slot in `src/components/sections/Team.tsx` |
 | "Our story" copy (written from the profile, not from the owners) | `about.story` in content files |

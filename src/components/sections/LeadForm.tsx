@@ -41,7 +41,7 @@ export function LeadForm({ t, locale, defaultLanguage }: { t: F; locale: string;
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("");
   const [language, setLanguage] = useState<string[]>([defaultLanguage]);
-  const [service, setService] = useState<string[]>(["lessons"]);
+  const [service, setService] = useState<string[]>(["six-hour"]);
   const [experience, setExperience] = useState<string[]>([]);
   const [days, setDays] = useState<string[]>([]);
 

@@ -10,6 +10,8 @@ import { Team } from "@/components/sections/Team";
 import { Pricing } from "@/components/sections/Pricing";
 import { Beyond } from "@/components/sections/Beyond";
 import { Faq } from "@/components/sections/Faq";
+import { Promos } from "@/components/sections/Promos";
+import { Docs } from "@/components/sections/Docs";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -48,8 +50,10 @@ export default async function Home({ params }: P) {
       <Why t={d.why} />
       <Reviews t={d.reviews} readLabel={d.common.readReviews} reviewsLabel={d.common.reviews} ratingLabel={d.common.googleRating} />
       <Team t={d.team} />
+      <Promos t={d.promos} bookHref={book} />
       <Pricing t={d.pricing} bookHref={book} bookLabel={d.common.book} />
       <Beyond t={d.beyond} ctaHref={href(locale, "services")} dark />
+      <Docs t={d.docs} />
       <Faq t={d.faq} />
       <FinalCta t={d.finalCta} bookHref={book} bookLabel={d.common.book} callLabel={d.common.callUs} whatsappText={d.common.whatsappText} />
       <JsonLd data={faqSchema(d)} />
