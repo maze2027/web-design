@@ -1,56 +1,27 @@
 "use client";
-
 import { useState } from "react";
-import { mapLinks } from "@/config/site";
+import { mapEmbedSrc } from "@/config/business";
 import { Icon } from "./Icon";
 
-/** Click-to-load Google Map: zero third-party requests or cookies until asked. */
-export function MapFacade({ loadLabel, note, frameTitle, directionsLabel, address, externalLabel }: {
-  loadLabel: string;
-  note: string;
-  frameTitle: string;
-  directionsLabel: string;
-  address: string;
-  externalLabel: string;
-}) {
-  const [show, setShow] = useState(false);
+/** Click-to-load Google Map (no third-party requests until the visitor opts in). */
+export function MapFacade({ button, note, title }: { button: string; note: string; title: string }) {
+  const [on, setOn] = useState(false);
   return (
-    <div className="card relative aspect-[4/3] w-full overflow-hidden bg-asphalt sm:aspect-[16/10]">
-      {show ? (
-        <iframe
-          title={frameTitle}
-          src={mapLinks.embed}
-          className="absolute inset-0 h-full w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
+    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] border border-line bg-ink">
+      {on ? (
+        <iframe src={mapEmbedSrc} title={title} className="absolute inset-0 size-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       ) : (
-        <div className="map-grid absolute inset-0">
-          <svg aria-hidden="true" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-            <path d="M-20 170 C 90 150, 140 60, 230 90 S 360 210, 430 120" stroke="#2b3340" strokeWidth="26" fill="none" />
-            <path d="M-20 170 C 90 150, 140 60, 230 90 S 360 210, 430 120" stroke="#FFC72C" strokeWidth="2" strokeDasharray="10 9" fill="none" opacity=".7" />
-            <path d="M120 -10 L 170 260" stroke="#2b3340" strokeWidth="16" />
-          </svg>
-          <div className="absolute start-1/2 top-[38%] -translate-x-1/2 -translate-y-full rtl:translate-x-1/2">
-            <span className="grid size-14 place-items-center rounded-full rounded-br-none bg-yellow text-asphalt shadow-[0_12px_30px_-8px_rgba(255,199,44,.7)] [transform:rotate(45deg)]">
-              <Icon name="pin" className="size-6 [transform:rotate(-45deg)]" />
+        <button type="button" onClick={() => setOn(true)} className="group absolute inset-0 grid place-items-center text-white">
+          <div aria-hidden className="grid-bg absolute inset-0 opacity-40" />
+          <div aria-hidden className="absolute left-1/2 top-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon/20 blur-3xl" />
+          <span className="relative flex flex-col items-center gap-3">
+            <span className="grid size-16 place-items-center rounded-full bg-neon text-ink animate-pulse-ring transition-transform group-hover:scale-110">
+              <Icon name="pin" className="size-7" />
             </span>
-          </div>
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 bg-gradient-to-t from-asphalt via-asphalt/85 to-transparent p-5 pt-16 text-paper sm:p-6">
-            <p className="text-sm text-slate">{address}</p>
-            <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={() => setShow(true)} className="btn btn-primary btn-sm">
-                <Icon name="pin" className="size-4" /> {loadLabel}
-              </button>
-              <a href={mapLinks.directions} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark btn-sm">
-                {directionsLabel} <Icon name="external" className="size-4" />
-                <span className="sr-only">{externalLabel}</span>
-              </a>
-            </div>
-            <p className="text-xs text-slate">{note}</p>
-          </div>
-        </div>
+            <span className="font-display font-bold">{button}</span>
+            <span className="text-xs text-steel">{note}</span>
+          </span>
+        </button>
       )}
     </div>
   );

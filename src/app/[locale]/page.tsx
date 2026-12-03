@@ -1,47 +1,58 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/seo";
-import { Marquee } from "@/components/ui/Marquee";
-import { HomeHero } from "@/components/sections/HomeHero";
-import { WhySection } from "@/components/sections/WhySection";
-import { ServicesPreview } from "@/components/sections/ServicesPreview";
+import { Hero } from "@/components/sections/Hero";
+import { Marquee } from "@/components/sections/Marquee";
+import { Stats } from "@/components/sections/Stats";
+import { LessonsGrid } from "@/components/sections/LessonsGrid";
 import { Journey } from "@/components/sections/Journey";
-import { NjSteps } from "@/components/sections/NjSteps";
+import { Why } from "@/components/sections/Why";
 import { Reviews } from "@/components/sections/Reviews";
-import { AreasPreview } from "@/components/sections/AreasPreview";
-import { FaqPreview } from "@/components/sections/FaqPreview";
+import { Team } from "@/components/sections/Team";
+import { Pricing } from "@/components/sections/Pricing";
+import { Beyond } from "@/components/sections/Beyond";
+import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Button } from "@/components/ui/Button";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { getDict } from "@/lib/dict";
+import { href, type Locale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+import { faqSchema } from "@/lib/schema";
 
-type Props = { params: Promise<{ locale: Locale }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  return pageMetadata(locale, "home", "/");
+type P = { params: Promise<{ locale: Locale }> };
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  return pageMetadata((await params).locale, "home");
 }
 
-export default async function HomePage({ params }: Props) {
+export default async function Home({ params }: P) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale });
+  const d = getDict(locale);
+  const book = href(locale, "book");
   return (
     <>
-      <HomeHero locale={locale} />
-      <Marquee label={t("home.marqueeLabel")} pauseLabel={t("common.pause")} playLabel={t("common.play")} />
-      <WhySection locale={locale} />
-      <ServicesPreview locale={locale} />
-      <Journey
-        eyebrow={t("home.journey.eyebrow")}
-        title={t("home.journey.title")}
-        intro={t("home.journey.intro")}
-        steps={t.raw("home.journey.steps") as { title: string; body: string; tip: string }[]}
-        progressLabel={t.raw("home.journey.progressLabel") as string}
-      />
-      <NjSteps locale={locale} />
-      <Reviews locale={locale} />
-      <AreasPreview locale={locale} />
-      <FaqPreview locale={locale} />
-      <FinalCta locale={locale} />
+      <Hero t={d.hero} bookHref={book} bookLabel={d.common.book} callLabel={d.common.call} ratingLabel={d.common.googleRating} reviewsLabel={d.common.reviews} ownership={d.common.ownership} />
+      <Marquee items={d.marquee} />
+      <Stats items={d.stats} />
+      <section className="on-light bg-mist pb-24 pt-24 sm:pb-32">
+        <div className="container-x">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading eyebrow={d.lessonsIntro.eyebrow} title={d.lessonsIntro.title} accent={d.lessonsIntro.titleAccent} sub={d.lessonsIntro.sub} />
+            <Button href={href(locale, "lessons")} variant="ghost-light">{d.common.seeAll}</Button>
+          </div>
+          <div className="mt-14">
+            <LessonsGrid items={d.lessons} />
+          </div>
+        </div>
+      </section>
+      <Journey eyebrow={d.journey.eyebrow} title={d.journey.title} accent={d.journey.titleAccent} sub={d.journey.sub} steps={d.journey.steps} />
+      <Why t={d.why} />
+      <Reviews t={d.reviews} readLabel={d.common.readReviews} reviewsLabel={d.common.reviews} ratingLabel={d.common.googleRating} />
+      <Team t={d.team} />
+      <Pricing t={d.pricing} bookHref={book} bookLabel={d.common.book} />
+      <Beyond t={d.beyond} ctaHref={href(locale, "services")} dark />
+      <Faq t={d.faq} />
+      <FinalCta t={d.finalCta} bookHref={book} bookLabel={d.common.book} callLabel={d.common.callUs} whatsappText={d.common.whatsappText} />
+      <JsonLd data={faqSchema(d)} />
     </>
   );
 }

@@ -1,21 +1,18 @@
 import localFont from "next/font/local";
 
-export const bricolage = localFont({
-  src: "../fonts/bricolage-latin-wght.woff2",
-  variable: "--font-bricolage",
-  weight: "200 800",
+/** Archivo variable (wght 100–900, wdth 62–125): wide italic accents echo the logo wordmark. */
+export const archivo = localFont({
+  src: [
+    { path: "../fonts/archivo-latin-standard-normal.woff2", style: "normal", weight: "100 900" },
+    { path: "../fonts/archivo-latin-standard-italic.woff2", style: "italic", weight: "100 900" },
+  ],
+  variable: "--font-archivo",
   display: "swap",
-  preload: true,
-  fallback: ["ui-sans-serif", "system-ui", "Arial"],
-  adjustFontFallback: "Arial",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 export const inter = localFont({
-  src: "../fonts/inter-latin-wght.woff2",
+  src: [{ path: "../fonts/inter-latin-wght-normal.woff2", style: "normal", weight: "100 900" }],
   variable: "--font-inter",
-  weight: "100 900",
   display: "swap",
-  preload: true,
-  fallback: ["ui-sans-serif", "system-ui", "Arial"],
-  adjustFontFallback: "Arial",
 });

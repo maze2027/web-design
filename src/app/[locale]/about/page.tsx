@@ -1,138 +1,81 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
-import { business } from "@/config/site";
-import { IMG } from "@/config/images";
-import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
+import { Team } from "@/components/sections/Team";
+import { Reviews } from "@/components/sections/Reviews";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { ConfirmBadge } from "@/components/ui/Confirm";
-import { Icon } from "@/components/ui/Icon";
+import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SmartImage } from "@/components/ui/SmartImage";
-import { Speedometer } from "@/components/ui/Speedometer";
+import { MapFacade } from "@/components/ui/MapFacade";
+import { Confirm } from "@/components/ui/Confirm";
+import { Icon } from "@/components/ui/Icon";
+import { business, directionsHref } from "@/config/business";
+import { getDict } from "@/lib/dict";
+import { href, type Locale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
-type Props = { params: Promise<{ locale: Locale }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  return pageMetadata(locale, "about", "/about");
+type P = { params: Promise<{ locale: Locale }> };
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  return pageMetadata((await params).locale, "about");
 }
 
-const LANGS = [
-  { code: "es", label: "Español" },
-  { code: "en", label: "English" },
-  { code: "pt", label: "Português" },
-  { code: "ar", label: "العربية", dir: "rtl" },
-];
-
-export default async function AboutPage({ params }: Props) {
+export default async function About({ params }: P) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale });
-  const safety = t.raw("about.safety") as string[];
-
+  const d = getDict(locale);
+  const a = d.about;
   return (
     <>
-      <PageHero
-        locale={locale}
-        href="/about"
-        crumb={t("nav.about")}
-        eyebrow={t("about.eyebrow")}
-        title={t("about.title")}
-        intro={t("about.intro")}
-        image={IMG.scenic}
-        imageAlt={t("about.heroAlt")}
-      />
-
-      <section className="on-light bg-paper py-20 sm:py-28">
-        <div className="container-x grid gap-8 lg:grid-cols-2">
-          <article className="confirm-block card p-8 sm:p-10" data-reveal>
-            <ConfirmBadge label={t("about.storyTitle")} />
-            <h2 className="mt-5 text-h2">{t("about.storyTitle")}</h2>
-            <p className="mt-4 text-lead text-ink-muted">{t("about.story")}</p>
-          </article>
-          <article className="card relative overflow-hidden bg-asphalt p-8 text-paper sm:p-10" data-reveal style={{ ["--d" as string]: 1 }}>
-            <Speedometer className="absolute -end-6 -top-6 size-40 text-paper opacity-30" value={0.85} />
-            <h2 className="text-h2">{t("about.missionTitle")}</h2>
-            <p className="mt-4 max-w-lg text-lead text-paper/85">{t("about.mission")}</p>
-          </article>
-        </div>
-      </section>
-
-      <section className="on-light bg-paper-2 py-20 sm:py-28" aria-labelledby="team-h">
-        <div className="container-x">
-          <SectionHeading id="team-h" title={t("about.instructorsTitle")} intro={t("about.instructorsIntro")} />
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((n, i) => (
-              <li key={n} className="confirm-block card overflow-hidden" data-reveal style={{ ["--d" as string]: i }}>
-                <div className="grid aspect-[4/3] place-items-center bg-paper-2 text-ink-muted">
-                  <svg viewBox="0 0 24 24" className="size-16 opacity-40" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                  </svg>
-                </div>
-                <div className="p-6">
-                  <ConfirmBadge label="Photo, name & bio" />
-                  <h3 className="mt-4 text-h3">{t("about.instructorPlaceholder")}</h3>
-                  <p className="mt-1 text-sm font-semibold text-ink-muted">{t("about.instructorRole")}</p>
-                  <p className="mt-3 text-ink-muted">{t("about.instructorBio")}</p>
-                </div>
-              </li>
+      <PageHero eyebrow={a.eyebrow} title={a.title} accent={a.titleAccent} sub={a.sub}>
+        <p className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold uppercase tracking-wider text-white/85">
+          <span className="size-2 rounded-full bg-neon" /> {d.common.ownership}
+        </p>
+      </PageHero>
+      <section className="on-light section-y bg-mist">
+        <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 className="text-h2">{a.storyTitle}</h2>
+            <div className="mt-3"><Confirm label="story" /></div>
+          </div>
+          <div className="space-y-6 text-lead text-ink-soft">
+            {a.story.map((p, i) => (
+              <Reveal key={i} delay={i * 0.1}><p>{p}</p></Reveal>
             ))}
-          </ul>
+          </div>
+        </div>
+        <ul className="container-x mt-16 grid gap-4 md:grid-cols-3">
+          {a.values.map((v, i) => (
+            <Reveal as="li" key={v.title} delay={i * 0.08} className="rounded-[var(--radius-card)] border border-line bg-white p-8">
+              <span className="font-display text-5xl font-black italic text-green-ink [font-stretch:125%]">0{i + 1}</span>
+              <h3 className="mt-5 text-h3">{v.title}</h3>
+              <p className="mt-2 text-ink-soft">{v.body}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
+      <Team t={d.team} />
+      <Reviews t={d.reviews} readLabel={d.common.readReviews} reviewsLabel={d.common.reviews} ratingLabel={d.common.googleRating} />
+      <section className="on-light section-y bg-white">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading eyebrow={d.footer.visit} title={a.officeTitle} />
+            <address className="mt-8 text-lead not-italic">
+              {business.address.street}
+              <br />
+              {business.address.city}, {business.address.region} {business.address.postalCode}
+            </address>
+            <p className="mt-4 text-ink-soft">{d.footer.hours}: {d.footer.hoursLine}<br />{d.footer.lessonsLine}</p>
+            <div className="mt-6 flex flex-wrap gap-4 font-semibold">
+              <a href={directionsHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-green-ink hover:underline">
+                <Icon name="pin" className="size-5" /> {d.common.directions}
+              </a>
+              <a href={business.phone.href} className="inline-flex items-center gap-2 text-green-ink hover:underline">
+                <Icon name="phone" className="size-5" /> {business.phone.display}
+              </a>
+            </div>
+          </div>
+          <MapFacade button={a.mapButton} note={a.mapNote} title={a.officeTitle} />
         </div>
       </section>
-
-      <section className="on-light bg-paper py-20 sm:py-28">
-        <div className="container-x grid gap-6 lg:grid-cols-3">
-          <article className="card border border-line bg-white p-8" data-reveal>
-            <span className="grid size-12 place-items-center rounded-2xl bg-asphalt text-yellow">
-              <Icon name="globe" className="size-6" />
-            </span>
-            <h2 className="mt-6 text-h3">{t("about.languagesTitle")}</h2>
-            <p className="mt-3 text-ink-muted">{t("about.languagesBody")}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {LANGS.map((l) => (
-                <li key={l.code} lang={l.code} dir={l.dir ?? "ltr"} className="rounded-full bg-paper-2 px-3.5 py-1.5 text-sm font-semibold">
-                  {l.label}
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article className="card overflow-hidden border border-line bg-white" data-reveal style={{ ["--d" as string]: 1 }}>
-            <div className="clip-reveal relative aspect-[16/9] bg-asphalt-2">
-              <SmartImage src={IMG.instructor} alt={t("about.carImageAlt")} fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" />
-              <span className="absolute end-3 top-3 z-[3] rounded-full bg-asphalt/70 px-2.5 py-0.5 text-[0.7rem] text-paper/85">{t("about.photoNote")}</span>
-            </div>
-            <div className="p-8">
-              <h2 className="text-h3">{t("about.carTitle")}</h2>
-              <p className="mt-3 text-ink-muted">{t("about.carBody")}</p>
-              <p className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-                <span className="font-semibold">{t("about.carModel")}:</span> <ConfirmBadge label="Make / model" />
-              </p>
-            </div>
-          </article>
-          <article className="card bg-asphalt p-8 text-paper" data-reveal style={{ ["--d" as string]: 2 }}>
-            <span className="grid size-12 place-items-center rounded-2xl bg-yellow text-asphalt">
-              <Icon name="shield" className="size-6" />
-            </span>
-            <h2 className="mt-6 text-h3">{t("about.safetyTitle")}</h2>
-            <ul className="mt-5 space-y-3">
-              {safety.map((s, i) => (
-                <li key={i} className="flex gap-3 text-paper/90">
-                  <Icon name="check" className="mt-0.5 size-5 shrink-0 text-green" /> {s}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-slate">
-              {t("about.licenseNumber")}: {business.mvcLicenseNumber ?? <ConfirmBadge label="License #" />}
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <FinalCta locale={locale} id="book-about" />
+      <FinalCta t={d.finalCta} bookHref={href(locale, "book")} bookLabel={d.common.book} callLabel={d.common.callUs} whatsappText={d.common.whatsappText} />
     </>
   );
 }

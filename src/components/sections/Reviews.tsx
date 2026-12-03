@@ -1,46 +1,80 @@
-import { getTranslations } from "next-intl/server";
-import { business } from "@/config/site";
-import { ConfirmBadge } from "@/components/ui/Confirm";
-import { Icon } from "@/components/ui/Icon";
+"use client";
+import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Icon } from "@/components/ui/Icon";
+import { Button } from "@/components/ui/Button";
+import { business } from "@/config/business";
+import type { Dict } from "@/content/en";
 
-/**
- * [CONFIRM] Three clearly-labeled sample slots. Replace each with a REAL review
- * (first name, text, source link). Never invent reviews or star ratings, and
- * don't add AggregateRating schema until real numbers are supplied.
- */
-export async function Reviews({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale });
+export function Reviews({ t, readLabel, reviewsLabel, ratingLabel }: { t: Dict["reviews"]; readLabel: string; reviewsLabel: string; ratingLabel: string }) {
+  const track = useRef<HTMLUListElement>(null);
+  const reduce = useReducedMotion();
+  const scroll = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const card = el.querySelector("li");
+    const rtl = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    el.scrollBy({ left: dir * rtl * ((card?.clientWidth ?? 360) + 20), behavior: reduce ? "auto" : "smooth" });
+  };
   return (
-    <section className="on-light bg-paper-2 py-24 sm:py-32" aria-labelledby="reviews-title">
-      <div className="container-x">
-        <SectionHeading id="reviews-title" eyebrow={t("home.reviews.eyebrow")} title={t("home.reviews.title")} intro={t("home.reviews.intro")} />
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
-          {[1, 2, 3].map((n, i) => (
-            <li key={n} data-reveal style={{ ["--d" as string]: i }} className="confirm-block card flex flex-col p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <ConfirmBadge label={`${t("home.reviews.sampleLabel")} ${n}`} />
-                <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Google / Yelp</span>
+    <section id="reviews" className="grain section-y relative overflow-hidden bg-ink text-white">
+      <div aria-hidden className="absolute -right-40 top-20 size-[36rem] rounded-full bg-neon/10 blur-[150px]" />
+      <div className="container-x relative">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading dark eyebrow={t.eyebrow} title={t.title} accent={t.titleAccent} />
+          <div className="flex items-center gap-5">
+            <div className="text-end">
+              <p className="font-display text-7xl font-black leading-none [font-stretch:120%]">{business.google.rating.toFixed(1)}</p>
+              <div className="mt-2 flex justify-end gap-0.5 text-neon">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <motion.span key={i} initial={reduce ? false : { opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.1, type: "spring", stiffness: 260, damping: 12 }}>
+                    <Icon name="star" filled className="size-5" />
+                  </motion.span>
+                ))}
               </div>
-              <p className="mt-6 flex-1 text-[1.05rem] leading-relaxed text-ink-muted">{t("home.reviews.samplePlaceholder")}</p>
-              <p className="mt-6 font-semibold text-asphalt">— {t("home.reviews.sampleName")}</p>
-            </li>
+              <p className="mt-1 text-sm text-steel">{business.google.reviewCount} {reviewsLabel} {ratingLabel}</p>
+            </div>
+          </div>
+        </div>
+
+        <ul ref={track} data-lenis-prevent className="mt-14 -mx-[clamp(1.25rem,4vw,2.5rem)] flex snap-x snap-mandatory scroll-px-[clamp(1.25rem,4vw,2.5rem)] gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,2.5rem)] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {t.items.map((r, i) => (
+            <motion.li
+              key={i}
+              initial={reduce ? false : { opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={{ duration: 0.9, delay: (i % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative flex w-[85vw] max-w-[420px] shrink-0 snap-start flex-col rounded-[var(--radius-card)] border border-white/10 bg-gradient-to-b from-white/[.07] to-white/[.02] p-8 transition-colors duration-500 hover:border-neon/40"
+            >
+              <Icon name="quote" className="size-10 text-neon/80" />
+              <blockquote className="mt-5 flex-1 text-[1.05rem] leading-relaxed text-white/85" lang="en">“{r.text}”</blockquote>
+              <div className="mt-8 flex items-center gap-3 border-t border-white/10 pt-6">
+                <span className="grid size-11 place-items-center rounded-full bg-neon font-display font-black text-ink">{r.name.charAt(0)}</span>
+                <div>
+                  <p className="font-semibold">{r.name}</p>
+                  <p className="flex items-center gap-1.5 text-xs text-steel">
+                    <Icon name="google" className="size-3.5" />
+                    <span className="flex text-neon">{Array.from({ length: 5 }, (_, k) => <Icon key={k} name="star" filled className="size-3" />)}</span>
+                  </p>
+                </div>
+              </div>
+            </motion.li>
           ))}
         </ul>
-        <div className="card mt-8 flex flex-col gap-6 bg-asphalt p-8 text-paper sm:p-10 lg:flex-row lg:items-center lg:justify-between" data-reveal>
-          <div>
-            <h3 className="text-h3">{t("home.reviews.leaveTitle")}</h3>
-            <p className="mt-2 text-slate">{t("home.reviews.leaveBody")}</p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
+          <div className="flex gap-2">
+            {([-1, 1] as const).map((d) => (
+              <button key={d} type="button" onClick={() => scroll(d)} aria-label={d === -1 ? "Previous" : "Next"} className="grid size-12 place-items-center rounded-full border border-white/15 transition-colors hover:border-neon hover:text-neon">
+                <Icon name="arrow" className={`size-5 ${d === -1 ? "rotate-180" : ""} flip-rtl`} />
+              </button>
+            ))}
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a href={business.listings.googleReview} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              <Icon name="star" className="size-5" /> {t("home.reviews.google")}
-              <span className="sr-only">{t("common.external")}</span>
-            </a>
-            <a href={business.listings.yelp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-              {t("home.reviews.yelp")} <Icon name="external" className="size-4" />
-              <span className="sr-only">{t("common.external")}</span>
-            </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="text-xs text-steel">{t.note}</p>
+            <Button href={business.google.reviewsUrl} variant="ghost-dark" icon="arrow" external>{readLabel}</Button>
           </div>
         </div>
       </div>

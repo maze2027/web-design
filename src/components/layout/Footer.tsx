@@ -1,130 +1,87 @@
-import { getTranslations } from "next-intl/server";
-import { business, mapLinks } from "@/config/site";
-import type { AppPathname } from "@/i18n/routing";
-import { NavLink } from "@/components/ui/NavLink";
-import { Icon, WhatsAppIcon } from "@/components/ui/Icon";
+import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { ConfirmBadge } from "@/components/ui/Confirm";
-import { whatsappHref } from "@/config/site";
+import { Icon } from "@/components/ui/Icon";
+import { Confirm } from "@/components/ui/Confirm";
+import { business, directionsHref, waHref } from "@/config/business";
+import { href, type Locale } from "@/lib/i18n";
+import type { Dict } from "@/content/en";
 
-const LINKS: { href: AppPathname; key: string }[] = [
-  { href: "/services", key: "services" },
-  { href: "/nj-license-guide", key: "guide" },
-  { href: "/about", key: "about" },
-  { href: "/areas", key: "areas" },
-  { href: "/faq", key: "faq" },
-  { href: "/contact", key: "contact" },
-  { href: "/privacy", key: "privacy" },
-  { href: "/terms", key: "terms" },
-];
-
-export async function Footer({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale });
-  const year = new Date().getFullYear();
+export function Footer({ locale, d }: { locale: Locale; d: Dict }) {
+  const f = d.footer;
+  const links = [
+    { label: d.nav.lessons, to: href(locale, "lessons") },
+    { label: d.nav.services, to: href(locale, "services") },
+    { label: d.nav.about, to: href(locale, "about") },
+    { label: d.nav.book, to: href(locale, "book") },
+  ];
   return (
-    <footer className="relative overflow-hidden bg-asphalt pb-32 pt-20 text-paper md:pb-12">
-      <div className="lane-divider absolute inset-x-0 top-0 opacity-90" aria-hidden="true" />
-      <div className="container-x">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <Logo />
-            <p className="mt-5 max-w-sm text-slate">{t("footer.tagline")}</p>
-            <p className="mt-4 text-sm text-slate">{t("common.otherLanguages")}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={business.phoneHref} className="btn btn-primary btn-sm">
-                <Icon name="phone" className="size-4" /> {business.phoneDisplay}
-              </a>
-              <a href={whatsappHref(t("whatsapp.prefill"))} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark btn-sm">
-                <WhatsAppIcon className="size-4" /> {t("common.whatsapp")}
-                <span className="sr-only">{t("common.external")}</span>
-              </a>
-            </div>
+    <footer className="grain relative overflow-hidden bg-ink pb-28 pt-20 text-white sm:pb-10">
+      <div className="lane-dashes absolute inset-x-0 top-0 opacity-60" aria-hidden />
+      <div className="container-x relative">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Logo className="h-20 w-auto" />
+            <p className="mt-6 max-w-sm text-steel">{f.tagline}</p>
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/12 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/80">
+              <span className="size-1.5 rounded-full bg-neon" /> {d.common.ownership}
+            </p>
+            <a href={business.google.reviewsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 flex w-fit items-center gap-3 rounded-2xl bg-white/5 px-4 py-3 transition-colors hover:bg-white/10">
+              <Icon name="google" className="size-5 text-white" />
+              <span className="flex text-neon">{Array.from({ length: 5 }, (_, i) => <Icon key={i} name="star" filled className="size-4" />)}</span>
+              <span className="text-sm text-white/85">
+                <b>{business.google.rating.toFixed(1)}</b> · {business.google.reviewCount} {d.common.reviews}
+              </span>
+            </a>
           </div>
-
-          {/* NAP: identical to config/site.ts and the JSON-LD */}
-          <div className="md:col-span-3">
-            <h2 className="font-display text-base font-bold text-yellow">{t("footer.visit")}</h2>
-            <address className="mt-4 not-italic leading-relaxed text-paper/90">
-              <strong className="font-semibold text-paper">{business.name}</strong>
-              <br />
+          <div>
+            <h2 className="eyebrow text-neon">{f.visit}</h2>
+            <address className="mt-5 not-italic text-white/85">
               {business.address.street}
               <br />
               {business.address.city}, {business.address.region} {business.address.postalCode}
-              <br />
-              <a href={business.phoneHref} className="link-underline mt-1 inline-block font-semibold text-paper">
-                {business.phoneDisplay}
-              </a>
             </address>
-            <a href={mapLinks.directions} target="_blank" rel="noopener noreferrer" className="link-underline mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-yellow">
-              <Icon name="pin" className="size-4" /> {t("common.getDirections")}
-              <span className="sr-only">{t("common.external")}</span>
+            <a href={directionsHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-neon hover:underline">
+              {d.common.directions} <Icon name="arrow" className="size-4 flip-rtl" />
             </a>
+            <div className="mt-6 space-y-2">
+              <a href={business.phone.href} className="flex items-center gap-2 text-white/85 hover:text-neon">
+                <Icon name="phone" className="size-4" /> {business.phone.display}
+              </a>
+              <a href={waHref(d.common.whatsappText)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/85 hover:text-neon">
+                <Icon name="whatsapp" className="size-4" /> WhatsApp
+              </a>
+            </div>
           </div>
-
-          <div className="md:col-span-2">
-            <h2 className="font-display text-base font-bold text-yellow">{t("hours.title")}</h2>
-            <dl className="mt-4 space-y-2 text-sm">
-              <div>
-                <dt className="text-slate">{t("hours.weekdaysLong")}</dt>
-                <dd className="text-paper">{t("hours.weekdaysTime")}</dd>
-              </div>
-              <div>
-                <dt className="text-slate">{t("hours.saturdayLong")}</dt>
-                <dd className="text-paper">{t("hours.saturdayTime")}</dd>
-              </div>
-              <div>
-                <dt className="text-slate">{t("hours.sundayLong")}</dt>
-                <dd className="text-paper">{t("hours.closed")}</dd>
-              </div>
-            </dl>
+          <div>
+            <h2 className="eyebrow text-neon">{f.hours}</h2>
+            <p className="mt-5 text-white/85">{f.hoursLine}</p>
+            <p className="mt-2 text-steel">{f.lessonsLine}</p>
           </div>
-
-          <nav aria-label={t("common.footerNav")} className="md:col-span-3">
-            <h2 className="font-display text-base font-bold text-yellow">{t("footer.explore")}</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 text-sm">
-              {LINKS.map((l) => (
-                <li key={l.href}>
-                  <NavLink href={l.href} className="inline-flex min-h-11 items-center text-paper/85 hover:text-yellow">
-                    {t(`nav.${l.key}`)}
-                  </NavLink>
+          <nav aria-label={f.explore}>
+            <h2 className="eyebrow text-neon">{f.explore}</h2>
+            <ul className="mt-5 space-y-2.5">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <Link href={l.to} className="group inline-flex items-center gap-2 text-white/85 hover:text-white">
+                    <span className="h-px w-0 bg-neon transition-all duration-500 group-hover:w-4" />
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
-            <h2 className="mt-6 font-display text-base font-bold text-yellow">{t("footer.listings")}</h2>
-            <ul className="mt-2 flex flex-wrap gap-x-5 text-sm">
-              <li>
-                <a href={business.listings.google} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-paper/85 hover:text-yellow">
-                  {t("footer.google")} <Icon name="external" className="size-3.5" />
-                  <span className="sr-only">{t("common.external")}</span>
-                </a>
-              </li>
-              <li>
-                <a href={business.listings.yelp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-paper/85 hover:text-yellow">
-                  {t("footer.yelp")} <Icon name="external" className="size-3.5" />
-                  <span className="sr-only">{t("common.external")}</span>
-                </a>
-              </li>
-              {!business.social.facebook && !business.social.instagram && (
-                <li className="flex min-h-11 items-center">
-                  <ConfirmBadge label="Social links" />
-                </li>
-              )}
-            </ul>
+            <div className="mt-6 flex gap-2 text-xs">
+              <Confirm label="Facebook / Instagram" />
+            </div>
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-asphalt-3 pt-8 text-xs text-slate md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} {business.name}. {t("footer.rights")}{" "}
-            {business.mvcLicenseNumber ? (
-              <span>
-                {t("about.licenseNumber")} {business.mvcLicenseNumber}
-              </span>
-            ) : (
-              <ConfirmBadge label="MVC license #" />
-            )}
-          </p>
-          <p>{t("footer.stockNote")}</p>
+        <p aria-hidden className="pointer-events-none mt-20 select-none whitespace-nowrap text-center font-display text-[min(12.5vw,190px)] font-black italic leading-[0.8] tracking-[-0.05em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.14)] [font-stretch:125%]">
+          JK SPEEDY
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-steel sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {business.name}. {f.rights}</p>
+          <Link href={href(locale, "privacy")} className="hover:text-white">{f.privacy}</Link>
         </div>
       </div>
     </footer>

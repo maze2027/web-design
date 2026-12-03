@@ -1,19 +1,15 @@
 import type { MetadataRoute } from "next";
-import { routing, type AppPathname } from "@/i18n/routing";
-import { absUrl, alternatesFor } from "@/lib/seo";
-
-const PRIORITY: Partial<Record<AppPathname, number>> = { "/": 1, "/services": 0.9, "/contact": 0.9, "/nj-license-guide": 0.8 };
+import { SITE_URL } from "@/config/business";
+import { href, hreflang, locales, routes, type RouteKey } from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-11-24");
-  const paths = Object.keys(routing.pathnames) as AppPathname[];
-  return paths.flatMap((href) =>
-    routing.locales.map((locale) => ({
-      url: absUrl(locale, href),
-      lastModified,
-      changeFrequency: href === "/" ? "weekly" : "monthly",
-      priority: PRIORITY[href] ?? (href === "/privacy" || href === "/terms" ? 0.2 : 0.6),
-      alternates: { languages: alternatesFor(href) },
+  return (Object.keys(routes) as RouteKey[]).flatMap((key) =>
+    locales.map((l) => ({
+      url: `${SITE_URL}${href(l, key)}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: key === "home" ? 1 : key === "privacy" ? 0.2 : 0.8,
+      alternates: { languages: Object.fromEntries(locales.map((x) => [hreflang[x], `${SITE_URL}${href(x, key)}`])) },
     })),
   );
 }

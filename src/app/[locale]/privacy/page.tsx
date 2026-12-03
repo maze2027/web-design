@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
+import { PageHero } from "@/components/sections/PageHero";
+import { Confirm } from "@/components/ui/Confirm";
+import { getDict } from "@/lib/dict";
+import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { LegalPage } from "@/components/sections/LegalPage";
 
-type Props = { params: Promise<{ locale: Locale }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  return pageMetadata(locale, "privacy", "/privacy");
+type P = { params: Promise<{ locale: Locale }> };
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  return pageMetadata((await params).locale, "privacy");
 }
 
-export default async function PrivacyPage({ params }: Props) {
+export default async function Privacy({ params }: P) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  return <LegalPage locale={locale} kind="privacy" href="/privacy" />;
+  const t = getDict(locale).privacy;
+  return (
+    <>
+      <PageHero eyebrow={t.updated} title={t.title} />
+      <section className="on-light section-y bg-mist">
+        <div className="container-x max-w-3xl space-y-6 text-lead text-ink-soft">
+          <Confirm label="legal review" />
+          {t.body.map((p, i) => <p key={i}>{p}</p>)}
+        </div>
+      </section>
+    </>
+  );
 }

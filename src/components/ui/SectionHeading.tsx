@@ -1,34 +1,39 @@
-import type { ReactNode } from "react";
+import { SplitWords } from "@/components/motion/SplitWords";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function SectionHeading({
   eyebrow,
   title,
-  intro,
-  tone = "light",
+  accent,
+  sub,
+  dark,
   align = "start",
   as: H = "h2",
-  id,
-  children,
+  className = "",
 }: {
-  eyebrow?: string;
-  title: ReactNode;
-  intro?: ReactNode;
-  tone?: "light" | "dark";
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  sub?: string;
+  dark?: boolean;
   align?: "start" | "center";
   as?: "h1" | "h2";
-  id?: string;
-  children?: ReactNode;
+  className?: string;
 }) {
-  const muted = tone === "dark" ? "text-slate" : "text-ink-muted";
-  const eyebrowColor = tone === "dark" ? "text-yellow" : "text-ink-muted";
+  const center = align === "center";
   return (
-    <div className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`} data-reveal>
-      {eyebrow && <p className={`eyebrow ${eyebrowColor} ${align === "center" ? "justify-center" : ""}`}>{eyebrow}</p>}
-      <H id={id} className={`mt-4 ${H === "h1" ? "text-h1" : "text-h2"}`}>
-        {title}
+    <div className={`${center ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
+      <Reveal>
+        <p className={`eyebrow ${dark ? "text-neon" : "text-green-ink"} ${center ? "justify-center" : ""}`}>{eyebrow}</p>
+      </Reveal>
+      <H className={`mt-5 ${H === "h1" ? "text-h1" : "text-h2"} ${dark ? "text-white" : "text-ink"}`}>
+        <SplitWords text={title} accent={accent} />
       </H>
-      {intro && <p className={`mt-5 text-lead ${muted}`}>{intro}</p>}
-      {children}
+      {sub ? (
+        <Reveal delay={0.15}>
+          <p className={`mt-6 text-lead ${dark ? "text-steel" : "text-ink-soft"} ${center ? "mx-auto" : ""} max-w-2xl`}>{sub}</p>
+        </Reveal>
+      ) : null}
     </div>
   );
 }
